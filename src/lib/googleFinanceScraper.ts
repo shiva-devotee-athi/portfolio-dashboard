@@ -41,7 +41,6 @@ export async function getPEandEarnings(
     const url = `https://www.google.com/finance/quote/${symbol}:NSE`;
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 15_000 });
 
-    // The stats block lists label/value pairs; wait for it to populate.
     await page
       .waitForFunction(
         () => document.body.innerText.includes("P/E ratio"),
@@ -49,14 +48,14 @@ export async function getPEandEarnings(
       )
       .catch(() => undefined);
 
-    const fundamentals = await extractFundamentals(page);
+    const fundamentals = await extractFundamentalDataSets(page);
     return fundamentals;
   } finally {
     await page.close();
   }
 }
 
-async function extractFundamentals(page: Page): Promise<GoogleFundamentals> {
+async function extractFundamentalDataSets(page: Page): Promise<GoogleFundamentals> {
   return page.evaluate(() => {
     const readByLabel = (label: string): number | null => {
       const nodes = Array.from(document.querySelectorAll("div, span"));

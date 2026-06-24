@@ -1,19 +1,5 @@
 import type { IPortfolio } from "@/types/portfolio";
 
-/**
- * Source of truth for the portfolio.
- *
- * These values are transcribed directly from the provided Excel workbook
- * (sheet "Priyanshu"). Only the *static* facts live here — purchase price,
- * quantity, sector and the exchange ticker. Every market-driven field
- * (CMP, present value, gain/loss, P/E, latest earnings) is fetched live at
- * runtime through the API layer and is never hard-coded in the UI.
- *
- * `snapshot` holds the values captured in the spreadsheet at build time. They
- * are used purely as a graceful fallback when a live source is unreachable, so
- * a row never renders blank during an outage. They are clearly labelled as
- * "snapshot" in the UI when shown.
- */
 export const PORTFOLIO: IPortfolio[] = [
   {
     no: 1,
@@ -459,5 +445,4 @@ export const PORTFOLIO: IPortfolio[] = [
   },
 ];
 
-/** Fixed display order for sector groups. */
 export const SECTOR_ORDER = ["Financial", "Technology", "Consumer", "Power", "Pipe", "Others"] as const;

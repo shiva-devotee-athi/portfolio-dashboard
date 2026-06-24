@@ -21,9 +21,7 @@ export interface IPortfolio {
   qty: number;
   investment: number;
   portfolioPct: number;
-  /** Raw value from the Excel "NSE/BSE" column (ticker or 6-digit BSE code). */
   nseBseCode: string;
-  /** Curated NSE ticker for reliable Yahoo Finance resolution; null if unlisted. */
   nseSymbol: string | null;
   snapshot: IQuoteSS;
 }
@@ -35,9 +33,7 @@ export interface LiveQuote {
   peTtm: number | null;
   latestEarnings: number | null;
   marketCap: number | null;
-  /** Per-quote provenance so the table can flag stale / fallback values. */
   source: DataSource;
-  /** Epoch ms when this quote was produced. */
   asOf: number;
 }
 
@@ -65,7 +61,6 @@ export interface SectorSummary {
 
 export interface StocksApiResponse {
   asOf: number;
-  /** True when at least one row fell back to snapshot data. */
   degraded: boolean;
   holdings: StockHolding[];
 }
