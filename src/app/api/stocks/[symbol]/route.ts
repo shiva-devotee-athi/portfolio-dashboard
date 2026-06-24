@@ -1,13 +1,18 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getPortfolioHoldings } from "@/services/quoteService";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  _req: Request,
-  { params }: { params: { symbol: string } },
+  _req: NextRequest,
+  { params }: { params?: Promise<{ symbol: string }> },
 ) {
-  const wanted = params.symbol.trim().toUpperCase();
+  const resolvedParams = await params;
+  const wanted = resolvedParams?.symbol?.trim().toUpperCase();
+
+  if (!wanted) {
+    return NextResponse.json({ error: "Missing symbol" }, { status: 400 });
+  }
 
   try {
     const holdings = await getPortfolioHoldings();

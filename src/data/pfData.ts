@@ -1,4 +1,4 @@
-import type { PortfolioSeed } from "@/types/portfolio";
+import type { IPortfolio } from "@/types/portfolio";
 
 /**
  * Source of truth for the portfolio.
@@ -14,7 +14,7 @@ import type { PortfolioSeed } from "@/types/portfolio";
  * a row never renders blank during an outage. They are clearly labelled as
  * "snapshot" in the UI when shown.
  */
-export const PORTFOLIO: PortfolioSeed[] = [
+export const PORTFOLIO: IPortfolio[] = [
   {
     no: 1,
     particulars: "HDFC Bank",
